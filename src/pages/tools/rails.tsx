@@ -955,21 +955,8 @@ export default function Rails() {
                 </>
               )}
 
-              {/* draw preview */}
-              {mode == "draw" && mouseXY && selectedRoute.points.length == 0 && (
-                <circle cx={mouseXY.x} cy={mouseXY.y} r={8} fill={rgb(selectedRoute.color)} opacity={0.5} />
-              )}
-              {mode == "draw" && previewPath && (
-                <path
-                  d={previewPath.svgPath}
-                  stroke="#888"
-                  strokeWidth={1}
-                  fill="none"
-                />
-              )}
-
               {/* routes */}
-              {routes.map((route, i) => route.startDirection !== null && (
+              {routes.map((route, i) => route.startDirection !== null && !(mode == "draw" && i == selectedRouteIdx) && (
                 <SvgRoutePath
                   key={`routePath_${i}`}
                   setRef={setPathRef}
@@ -986,6 +973,7 @@ export default function Rails() {
               {layerRanges.map((ranges, i) => {
                 const route = routes[i];
                 const totalLength = routePathLengths[i];
+                if (mode == "draw" && i == selectedRouteIdx) return;
                 return ranges.map((range, j) => route.startDirection !== null && totalLength !== null && range.layer !== 1 && (
                   <SvgRoutePath
                     key={`routeLayer_${i}_${j}`}
@@ -999,6 +987,50 @@ export default function Rails() {
                   />
                 ))
               })}
+
+              {/* draw preview */}
+              {mode == "draw" && mouseXY && selectedRoute.points.length == 0 && (
+                <circle cx={mouseXY.x} cy={mouseXY.y} r={8} fill={rgb(selectedRoute.color)} opacity={0.5} />
+              )}
+              {mode == "draw" && previewPath && (
+                <path
+                  d={previewPath.svgPath}
+                  stroke="#888"
+                  strokeWidth={1}
+                  fill="none"
+                />
+              )}
+              
+              {/* selected route */}
+              {mode == "draw" && selectedRoute.startDirection !== null && (
+                <>
+                  <SvgRoutePath
+                    key={`routePath_selected`}
+                    setRef={setPathRef}
+                    refIdx={selectedRouteIdx}
+                    startDirection={selectedRoute.startDirection}
+                    points={selectedRoute.points}
+                    color={selectedRoute.color}
+                    width={selectedRoute.width}
+                    offset={offset}
+                  />
+                  {layerRanges[selectedRouteIdx].map((range, j) => {
+                    const totalLength = routePathLengths[selectedRouteIdx];
+                    return selectedRoute.startDirection !== null && totalLength !== null && range.layer !== 1 && (
+                      <SvgRoutePath
+                        key={`routeLayer_selected_${j}`}
+                        startDirection={selectedRoute.startDirection}
+                        points={selectedRoute.points}
+                        color={lighten(selectedRoute.color, range.layer >= 2 ? 1 : -1)}
+                        width={selectedRoute.width / 2}
+                        offset={offset}
+                        from={meter(Math.min(range.from, totalLength))}
+                        to={meter(Math.min(range.to, totalLength))}
+                      />
+                    );
+                  })}
+                </>
+              )}
 
               {/* station preview */}
               {mode == "station" && selectedRoute && selectedPathData && previewPoint && (
