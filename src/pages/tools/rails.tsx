@@ -24,6 +24,8 @@ type XY = z.infer<typeof XYSchema>;
 
 const RoutePointSchema = XYSchema.extend({
   length: z.number().nullable(), // 点(x,y) -> 直線(length) -> 次の点に向かう曲線(円弧) -> ...
+  midX: z.number().nullable().optional(),
+  midY: z.number().nullable().optional(),
 });
 type RoutePoint = z.infer<typeof RoutePointSchema>;
 
@@ -106,8 +108,10 @@ const calcPath = (startDirection: number, points: RoutePoint[], offset: XY, from
       svgParts.push(`M${px(point.x) + offset.x} ${px(point.y) + offset.y}`);
     }
     // 点 -> 直線
-    const midX = point.x + (point.length ?? 0) * Math.cos(direction);
-    const midY = point.y + (point.length ?? 0) * Math.sin(direction);
+    const midMemoExists = (point.midX ?? null) !== null && (point.midY ?? null) !== null && !(point.midX == point.x && point.midY == point.y);
+    direction = midMemoExists ? Math.atan2(point.midY! - point.y, point.midX! - point.x) : direction;
+    const midX = midMemoExists ? point.midX! : point.x + (point.length ?? 0) * Math.cos(direction);
+    const midY = midMemoExists ? point.midY! : point.y + (point.length ?? 0) * Math.sin(direction);
     nextDistance = distance + (point.length ?? 0);
     if (to < distance || nextDistance < from) {
       // none
@@ -233,6 +237,8 @@ const calcPrevRoute = (r: Route) => {
   if (!lastPoint) return r;
   if (lastPoint.length !== null) { // 直線削除
     route.points[route.points.length - 1].length = null;
+    route.points[route.points.length - 1].midX = null;
+    route.points[route.points.length - 1].midY = null;
     if (route.points.length == 1) {
       route.startDirection = null;
     }
@@ -266,14 +272,14 @@ const calcNearestPathPoint = (path: SVGPathElement, x: number, y: number, width:
   nearestD = searchFrom;
   let nearestX = startP.x;
   let nearestY = startP.y;
-  for (let d = searchFrom; d <= searchTo; d += 1) {
-    const p = path.getPointAtLength(d);
+  for (let d = searchFrom; d <= searchTo + 1; d += 1) {
+    const p = path.getPointAtLength(Math.min(d, searchTo));
     const distance = ((x - p.x) ** 2 + (y - p.y) ** 2) ** 0.5;
     if (distance < minDistance) {
       minDistance = distance;
       nearestX = p.x;
       nearestY = p.y;
-      nearestD = d;
+      nearestD = Math.min(d, searchTo);
     }
   }
 
@@ -628,16 +634,18 @@ export default function Rails() {
     if (mode != "draw" || !route || !pathData || !pathElm || route.points.length == 0 || route.startDirection === null) return;
     const totalLength = pathElm.getTotalLength();
     const startDirection = pathData.lastDirection + Math.PI;
-    const points = [...pathData.pointsInfo].reverse().map((p, i, pts) => {
-      const x = pts[i].midX ?? pts[i].x;
-      const y = pts[i].midY ?? pts[i].y;
-      const length = p.length ?? 0;
-      return { x, y, length };
+    const points = [...pathData.pointsInfo].reverse().map((p, i) => {
+      const lastNoLength = i == pathData.pointsInfo.length - 1 && (p.length ?? 0) == 0;
+      const x = p.midX ?? p.x;
+      const y = p.midY ?? p.y;
+      const midX = lastNoLength ? null : p.x;
+      const midY = lastNoLength ? null : p.y;
+      const length = lastNoLength ? null : p.length ?? 0;
+      return { x, y, length, midX, midY };
     });
     const stations = route.stations.map(s => ({ ...s, distance: totalLength - s.distance }));
     const layerChangePoints = route.layerChangePoints.map(s => ({ ...s, distance: totalLength - s.distance, upper: !s.upper }));
     const startLayer = getLayerAtLength(route.startLayer, route.layerChangePoints, totalLength);
-    console.log(pathData.pointsInfo, points, startDirection);
     updateRoute(routeIdx, { ...route, startDirection, points, stations, layerChangePoints, startLayer });
   };
 
