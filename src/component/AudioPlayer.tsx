@@ -7,11 +7,13 @@ type Props = {
   playing: boolean;
   onClick: () => void;
   onEnded: () => void;
+  onChangeTime?: (time: number) => void;
   width?: number;
+  refreshFlag?: number;
   ref?: React.RefObject<HTMLAudioElement | null>;
 };
 
-const AudioPlayer = ({ src, playing, onClick, onEnded, width = 80, ref }: Props) => {
+const AudioPlayer = ({ src, playing, onClick, onEnded, onChangeTime, width = 80, refreshFlag, ref }: Props) => {
   const _audioRef = useRef<HTMLAudioElement>(null);
   const audioRef = ref || _audioRef;
   const progressBarRef = useRef<HTMLElement>(null);
@@ -55,7 +57,17 @@ const AudioPlayer = ({ src, playing, onClick, onEnded, width = 80, ref }: Props)
         setCurrentTime(audioRef.current?.currentTime || 0);
       }
     }, 500);
-  }, [])
+  }, []);
+
+  useEffect(() => {
+    onChangeTime && onChangeTime(currentTime);
+  }, [currentTime]);
+
+  useEffect(() => {
+    if (audioRef.current?.duration) {
+      setCurrentTime(audioRef.current?.currentTime || 0);
+    }
+  }, [refreshFlag]);
 
   return (
     <>
@@ -83,7 +95,7 @@ const AudioPlayer = ({ src, playing, onClick, onEnded, width = 80, ref }: Props)
         <Box ref={progressBarRef}>
           <LinearProgress
             variant="determinate"
-            value={100 * currentTime / (audioRef.current?.duration || 1)}
+            value={100 * currentTime / (audioRef.current?.duration || Infinity)}
             sx={{ width: width, height: 8, mt: 2 }}
             onClick={handleClickProgress}
           />

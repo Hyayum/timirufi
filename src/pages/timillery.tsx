@@ -126,13 +126,21 @@ const TimilleryPlayer = ({
   focused: boolean;
 }) => {
   const audioRef = useRef<HTMLAudioElement>(null);
+  const [time, setTime] = useState(0); // button位置表示用
+  const [refreshFlag, setRefreshFlag] = useState(0);
 
   const setCurrentTime = (param: string) => {
     const [m, s] = param.split(":");
     const seconds = Number(m) * 60 + Number(s);
     if (audioRef.current) {
       audioRef.current.currentTime = seconds;
+      setTime(seconds);
+      setRefreshFlag(prev => prev + 1);
     }
+  };
+
+  const onChangeTime = (seconds: number) => {
+    setTime(seconds);
   };
 
   return (
@@ -152,6 +160,7 @@ const TimilleryPlayer = ({
         <TextWithButton
           text={music.tmDescription}
           onClick={(param) => setCurrentTime(param)}
+          currentTime={time}
         />
       </Grid>
       <Grid size={12}>
@@ -160,7 +169,9 @@ const TimilleryPlayer = ({
           playing={playing}
           onClick={onClick}
           onEnded={onEnded}
+          onChangeTime={onChangeTime}
           width={400}
+          refreshFlag={refreshFlag}
           ref={audioRef}
         />
       </Grid>
@@ -185,12 +196,26 @@ const TimilleryPlayer = ({
 const TextWithButton = ({
   text,
   onClick,
+  currentTime,
 }: {
   text: string;
   onClick: (param: string) => void;
+  currentTime: number;
 }) => {
   // /-(time)--(label)-/
   const parts = text.replace("<br>", "\n").split(/(\/\-.+?\-\-.+?\-\/)/);
+  const buttonParts = parts.map(part => {
+    const match = part.match(/\/\-(.*?)\-\-(.*?)\-\//);
+    if (!match) return;
+    const [m, s] = match[1].split(":");
+    const seconds = Number(m) * 60 + Number(s);
+    return {
+      timeString: match[1],
+      seconds,
+      label: match[2],
+    };
+  }).filter(v => v);
+  const currentButton = buttonParts.filter(b => b!.seconds <= currentTime).sort((a, b) => b!.seconds - a!.seconds)[0];
   return (
     <Box sx={{ whiteSpace: "pre-wrap" }}>
       {parts.map((part, i) => {
@@ -198,10 +223,10 @@ const TextWithButton = ({
         return (part && (match ? (
           <Button
             key={i}
-            variant="outlined"
+            variant={currentButton?.timeString == match[1] ? "contained" : "outlined"}
             size="small"
-            color="primary"
-            onClick={() => onClick(match?.[1] || "")}
+            color="success"
+            onClick={() => onClick(match[1] || "")}
             sx={{
               mx: 0.5,
               "&.MuiButtonBase-root": {
@@ -211,7 +236,7 @@ const TextWithButton = ({
               },
             }}
           >
-            {match?.[2]}
+            {match[2]}
           </Button>
         ) : (
           <Typography key={i} variant="body2" sx={{ lineHeight: 1, mt: 1 }}>
