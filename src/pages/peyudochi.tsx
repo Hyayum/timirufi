@@ -5,7 +5,7 @@ import { defaultOptions } from "@/common/peyudochi/letters";
 import { BASE_PATH } from "@/config/config";
 
 export default function Peyudochi() {
-  const [result, setResult] = useState<string>("");
+  const [result, setResult] = useState<{ hiragana: string, katakana: string }>({ hiragana: "", katakana: "" });
   
   useEffect(() => {
     document.title = "ペユドチ";
@@ -15,12 +15,13 @@ export default function Peyudochi() {
   const genOne = () => {
     const lengthWeights = [3, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 8];
     const length = lengthWeights[Math.floor(Math.random() * lengthWeights.length)];
-    setResult(toKatakana(peyudochiOne(defaultOptions, length, true).hiragana));
+    setResult(peyudochiOne(defaultOptions, length, true));
   };
 
   return (
     <div style={{ display: "flex", flexDirection: "column", marginTop: 80, padding: 16, gap: 16, backgroundColor: "#fff", minWidth: 300, maxWidth: 800 }}>
-      <h1 style={{ fontSize: 32, textAlign: "center", color: "#223" }}>{result}</h1>
+      <div style={{ fontSize: 32, textAlign: "center", color: "#223", fontWeight: "bold" }}>{result.katakana}</div>
+      <div style={{ fontSize: 14, textAlign: "center", color: "#889" }}>{result.hiragana}</div>
       <div style={{ display: "flex", justifyContent: "center", gap: 32 }}>
         <Button variant="text" color="primary" onClick={genOne}>
           再生成
