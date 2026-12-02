@@ -19,7 +19,7 @@ export default function Peyudochi() {
   };
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", marginTop: 80, padding: 16, gap: 16, backgroundColor: "#fff", minWidth: 300 }}>
+    <div style={{ display: "flex", flexDirection: "column", marginTop: 80, padding: 16, gap: 16, backgroundColor: "#fff", minWidth: 300, maxWidth: 800 }}>
       <h1 style={{ fontSize: 32, textAlign: "center", color: "#223" }}>{result}</h1>
       <div style={{ display: "flex", justifyContent: "center", gap: 32 }}>
         <Button variant="text" color="primary" onClick={genOne}>
