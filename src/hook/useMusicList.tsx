@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import { useRouter } from "next/router";
-import { MusicDbData } from "@/music/model";
+import { MusicDbData } from "@/common/music/model";
 import { API_URL } from "@/config/config";
 
 type Context = {

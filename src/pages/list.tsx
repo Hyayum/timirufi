@@ -18,8 +18,8 @@ import AudioPlayer from "@/component/AudioPlayer";
 import HoverPopper from "@/component/HoverPopper";
 import Lyrics from "@/component/Lyrics";
 import { Niconico } from "@/component/icons";
-import { MusicDbData } from "@/music/model";
-import { getSoundUrl } from "@/music/utils";
+import { MusicDbData } from "@/common/music/model";
+import { getSoundUrl } from "@/common/music/utils";
 import { useMusicList } from "@/hook/useMusicList";
 import { BASE_PATH } from "@/config/config";
 

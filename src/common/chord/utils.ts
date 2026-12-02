@@ -1,5 +1,5 @@
-import { Chord, ChordForUtils } from "@/chord/model";
-import { fifthCircleIndex, fifthCircle, accdMarks, halfAndThirdCircleIndex } from "@/chord/scale";
+import { Chord, ChordForUtils } from "@/common/chord/model";
+import { fifthCircleIndex, fifthCircle, accdMarks, halfAndThirdCircleIndex } from "@/common/chord/scale";
 
 export const accdNumToSf = (n: number) => {
   if (n > 0) return `${n}＃`;

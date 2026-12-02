@@ -19,9 +19,9 @@ import {
 import { PlayArrow, Stop } from "@mui/icons-material";
 import { useRef, useState, useEffect, Component } from "react";
 import NumberField from "@/component/NumberField";
-import { getChordPlayer, createMidi } from "@/chord/midi";
-import { getChordsForUtils, accdNumToSf, fitRange, calcMainFunc, mainFuncToStr, calcScaleLevel, calcRealname, calcChordProg } from "@/chord/utils";
-import { Chord, ChordForUtils, keyOptions, defaultChord, keyColors } from "@/chord/model";
+import { getChordPlayer, createMidi } from "@/common/chord/midi";
+import { getChordsForUtils, accdNumToSf, fitRange, calcMainFunc, mainFuncToStr, calcScaleLevel, calcRealname, calcChordProg } from "@/common/chord/utils";
+import { Chord, ChordForUtils, keyOptions, defaultChord, keyColors } from "@/common/chord/model";
 import Link from "next/link";
 
 export default function Home() {

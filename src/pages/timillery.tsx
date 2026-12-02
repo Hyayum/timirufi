@@ -12,8 +12,8 @@ import {
   Typography
 } from "@mui/material";
 import { Download } from "@mui/icons-material";
-import { MusicDbData } from "@/music/model";
-import { getSoundUrl } from "@/music/utils";
+import { MusicDbData } from "@/common/music/model";
+import { getSoundUrl } from "@/common/music/utils";
 import { Niconico } from "@/component/icons";
 import AudioPlayer from "@/component/AudioPlayer";
 import HoverPopper from "@/component/HoverPopper";

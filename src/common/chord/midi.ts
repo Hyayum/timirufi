@@ -1,8 +1,8 @@
 import * as Tone from "tone";
 import MidiWriter from "midi-writer-js";
-import { ChordForUtils } from "@/chord/model";
-import { fitRange, applyAccd } from "@/chord/utils";
-import { basicScale, noteNames } from "@/chord/scale";
+import { ChordForUtils } from "@/common/chord/model";
+import { fitRange, applyAccd } from "@/common/chord/utils";
+import { basicScale, noteNames } from "@/common/chord/scale";
 
 const toneSettings = {
   urls: ["F#2", "A2", "C3", "D#3", "F#3", "A3", "C4", "D#4", "F#4", "A4", "C5", "D#5"].reduce((obj, k) => ({

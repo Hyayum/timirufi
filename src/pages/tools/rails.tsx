@@ -14,7 +14,7 @@ import {
   Save,
 } from "@mui/icons-material";
 import { z } from "zod";
-import { hsvToRgb } from "@/chord/model";
+import { hsvToRgb } from "@/common/chord/model";
 
 const XYSchema = z.object({
   x: z.number(),
