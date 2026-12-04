@@ -68,7 +68,7 @@ export default function PeyudochiConverter() {
         </FormGroup>
       </div>
       <div style={{ display: "flex", gap: 32 }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: 8, width: 320 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 8, minWidth: 320 }}>
           <div style={{ fontSize: 16 }}>入力</div>
           <TextField
             multiline
@@ -78,7 +78,7 @@ export default function PeyudochiConverter() {
             onChange={e => setInput(e.target.value)}
           />
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 8, width: 240 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 8, minWidth: 240 }}>
           <div style={{ fontSize: 16 }}>アルファベット</div>
           <TextField
             multiline
@@ -89,7 +89,7 @@ export default function PeyudochiConverter() {
             sx={{ backgroundColor: "#f0fcff" }}
           />
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 8, width: 160 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 8, minWidth: 160 }}>
           <div style={{ fontSize: 16 }}>リズム</div>
           <TextField
             multiline
@@ -100,7 +100,7 @@ export default function PeyudochiConverter() {
             sx={{ backgroundColor: "#f0fcff" }}
           />
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 8, width: 64 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 8, minWidth: 64 }}>
           <div style={{ fontSize: 16 }}>長さ</div>
           <TextField
             multiline
@@ -111,7 +111,7 @@ export default function PeyudochiConverter() {
             sx={{ backgroundColor: "#f0fcff" }}
           />
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 8, width: 240 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 8, minWidth: 240 }}>
           <div style={{ fontSize: 16 }}>母音</div>
           <TextField
             multiline
@@ -122,7 +122,7 @@ export default function PeyudochiConverter() {
             sx={{ backgroundColor: "#f0fcff" }}
           />
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 8, width: 240 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 8, minWidth: 240 }}>
           <div style={{ fontSize: 16 }}>単純化</div>
           <TextField
             multiline
