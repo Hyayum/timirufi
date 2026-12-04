@@ -16,6 +16,8 @@ export default function PeyudochiTotalization() {
   const [errors, setErrors] = useState<string[]>([]);
   const [usedResults, setUsedResults] = useState<LetterCount[]>([]);
   const [lastUsedResults, setLastUsedResults] = useState<LetterCount[]>([]);
+  const [startResults, setStartResults] = useState<LetterCount[]>([]);
+  const [endResults, setEndResults] = useState<LetterCount[]>([]);
 
   const sum = (result: LetterCount[], letter: string, diff: number) => {
     const target = result.find(l => l.letter == letter);
@@ -35,14 +37,18 @@ export default function PeyudochiTotalization() {
     setErrors([]);
     const used: LetterCount[] = defaultOptions.map(opt => ({ letter: opt.letter, elements: opt.elements, count: 0 }));
     const lastUsed: LetterCount[] = defaultOptions.map(opt => ({ letter: opt.letter, elements: opt.elements, count: 0 }));
+    const start: LetterCount[] = defaultOptions.map(opt => ({ letter: opt.letter, elements: opt.elements, count: 0 }));
+    const end: LetterCount[] = defaultOptions.map(opt => ({ letter: opt.letter, elements: opt.elements, count: 0 }));
     const errors = [];
     const inputs = input.split("\n").map(t => t.trim()).filter(t => t);
     for (const [i, text] of inputs.entries()) {
       try {
         const parsed = parseLetters(text);
-        for (const letter of parsed) {
+        for (const [j, letter] of parsed.entries()) {
           sum(used, letter.letter, 1);
-          setValue(lastUsed, letter.letter, i)
+          setValue(lastUsed, letter.letter, i);
+          if (j == 0) sum(start, letter.letter, 1);
+          if (j == parsed.length - 1) sum(end, letter.letter, 1);
         }
       } catch {
         errors.push(text);
@@ -51,6 +57,8 @@ export default function PeyudochiTotalization() {
     setErrors(errors);
     setUsedResults(used);
     setLastUsedResults(lastUsed);
+    setStartResults(start);
+    setEndResults(end);
   };
 
   return (
@@ -83,6 +91,18 @@ export default function PeyudochiTotalization() {
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <div style={{ fontSize: 16 }}>最終使用</div>
               <KanaMatrix result={lastUsedResults} />
+            </div>
+          )}
+          {startResults.length > 0 && (
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <div style={{ fontSize: 16 }}>先頭使用回数</div>
+              <KanaMatrix result={startResults} />
+            </div>
+          )}
+          {endResults.length > 0 && (
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <div style={{ fontSize: 16 }}>末尾使用回数</div>
+              <KanaMatrix result={endResults} />
             </div>
           )}
         </div>
