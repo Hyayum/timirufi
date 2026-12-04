@@ -35,7 +35,11 @@ const replaceLetters = (input: string, prevLetters: string[], replaceLetters: st
 };
 
 export const toKatakana = (hiragana: string) => {
-  return replaceLetters(hiragana, HIRA, KATA)
+  return replaceLetters(hiragana, HIRA, KATA);
+};
+
+export const toHiragana = (hiragana: string) => {
+  return replaceLetters(hiragana, KATA, HIRA);
 };
 
 export const replaceTempLetter = (letter: string, prevLetter: string) => {

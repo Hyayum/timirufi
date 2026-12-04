@@ -18,7 +18,7 @@ import { keyframes } from "@mui/system";
 import Link from "next/link";
 import OutBoundLink from "@/component/OutboundLink";
 import NumberField from "@/component/NumberField";
-import { type LetterOption, defaultOptions } from "@/common/peyudochi/letters";
+import { type LetterOption, defaultOptions, sortedConsonants, sortedVowels } from "@/common/peyudochi/letters";
 import { pickLetter, toKatakana, replaceTempLetter, peyudochiOne } from "@/common/peyudochi/util";
 
 type SavedSettings = {
@@ -188,21 +188,46 @@ export default function Peyudochi() {
                 リセット
               </Button>
             </Box>
-            <Grid container spacing={1} sx={{ display: "flex" }}>
-              {options.map((opt) => easyMode && opt.minor ? null : (
-                <Grid size={{ xs: 2, md: 1.5, lg: 1, xl: 0.75 }} key={opt.letter}>
-                  <NumberField
-                    label={opt.letter == "～" ? "小文字伸" : opt.letter}
-                    value={opt.weight}
-                    variant="outlined"
-                    size="small"
-                    onChange={(e) => changeOption(opt.letter, Math.max(Number(e.target.value), 0))}
-                    fullWidth
-                    sx={{ backgroundColor: opt.weight != defaultOptions.find((o) => o.letter == opt.letter)?.weight ? "#ffc" : "transparent" }}
-                  />
-                </Grid>
+            <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+              {sortedConsonants.map(c => (
+                <Box sx={{ display: "flex" }} key={c}>
+                  {sortedVowels.map(vs => {
+                    const targetElements = [c, ...vs];
+                    const opt = options.filter(opt => !easyMode || !opt.minor).find(opt => opt.elements.length == targetElements.length && opt.elements.every((e, i) => e == targetElements[i]));
+                    return opt ? (
+                      <Box sx={{ width: 80 }} key={targetElements.join("")}>
+                        <NumberField
+                          label={opt.letter}
+                          value={opt.weight}
+                          variant="outlined"
+                          size="small"
+                          onChange={(e) => changeOption(opt.letter, Math.max(Number(e.target.value), 0))}
+                          fullWidth
+                          sx={{ backgroundColor: opt.weight != defaultOptions.find((o) => o.letter == opt.letter)?.weight ? "#ffc" : "transparent" }}
+                        />
+                      </Box>
+                    ) : (
+                      <Box sx={{ width: 80 }} key={targetElements.join("")}></Box>
+                    );
+                  })}
+                </Box>
               ))}
-            </Grid>
+              <Box sx={{ display: "flex" }}>
+                {options.filter(opt => opt.elements.length <= 1).map(opt => (
+                  <Box sx={{ width: 80 }} key={opt.letter}>
+                    <NumberField
+                      label={opt.letter == "～" ? "小文字伸" : opt.letter}
+                      value={opt.weight}
+                      variant="outlined"
+                      size="small"
+                      onChange={(e) => changeOption(opt.letter, Math.max(Number(e.target.value), 0))}
+                      fullWidth
+                      sx={{ backgroundColor: opt.weight != defaultOptions.find((o) => o.letter == opt.letter)?.weight ? "#ffc" : "transparent" }}
+                    />
+                  </Box>
+                ))}
+              </Box>
+            </Box>
             <Typography variant="body2" sx={{ mt: 3 }}>合計：{options.reduce((sum, opt) => sum + (easyMode && opt.minor ? 0 : opt.weight), 0)}</Typography>
           </AccordionDetails>
         </Accordion>
