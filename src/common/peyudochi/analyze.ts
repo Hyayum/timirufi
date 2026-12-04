@@ -85,7 +85,7 @@ export const toAlphabet = (parsed: Letter[], useShortConsonant: boolean) => {
     }
     // っ
     if (letter.letter == "っ") {
-      if (!next) continue;
+      if (!next || next.elements.length == 0) continue;
       result += next.elements[0] == "g" ? "k" : 
         next.elements[0] == "z" ? "s" : 
         next.elements[0] == "j" || next.elements[0] == "sh" ? (useShortConsonant ? "x" : "s") : 
