@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@mui/material";
-import { peyudochiOne, toKatakana } from "@/common/peyudochi/util";
+import { Replay } from "@mui/icons-material";
+import { peyudochiOne } from "@/common/peyudochi/util";
 import { defaultOptions } from "@/common/peyudochi/letters";
 import { BASE_PATH } from "@/config/config";
 
@@ -20,10 +21,10 @@ export default function Peyudochi() {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", marginTop: 80, padding: 16, gap: 16, backgroundColor: "#fff", minWidth: 300, maxWidth: 800 }}>
-      <div style={{ fontSize: 32, textAlign: "center", color: "#223", fontWeight: "bold" }}>{result.katakana}</div>
+      <div style={{ fontSize: 32, textAlign: "center", color: "#223", fontWeight: "bold", marginTop: 8 }}>{result.katakana}</div>
       <div style={{ fontSize: 14, textAlign: "center", color: "#889" }}>{result.hiragana}</div>
       <div style={{ display: "flex", justifyContent: "center", gap: 32 }}>
-        <Button variant="text" color="primary" onClick={genOne}>
+        <Button variant="text" color="primary" onClick={genOne} startIcon={<Replay/>}>
           再生成
         </Button>
         <a href={`${BASE_PATH}/tools/peyudochi`}>
