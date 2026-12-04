@@ -20,6 +20,7 @@ import OutBoundLink from "@/component/OutboundLink";
 import NumberField from "@/component/NumberField";
 import { type LetterOption, defaultOptions, sortedConsonants, sortedVowels } from "@/common/peyudochi/letters";
 import { pickLetter, toKatakana, replaceTempLetter, peyudochiOne } from "@/common/peyudochi/util";
+import { BASE_PATH } from "@/config/config";
 
 type SavedSettings = {
   changedWeights: Record<string, number>;
@@ -372,6 +373,19 @@ export default function Peyudochi() {
           エンドレスペユドチ
         </Typography>
         <EndlessPeyudochi options={options} easyMode={easyMode} katakana={katakana} />
+      </Grid>
+      <Grid size={12}>
+        <Typography variant="h6" sx={{ mb: 1 }}>
+          ツール
+        </Typography>
+        <Box sx={{ display: "flex", flexDirection: "column" }}>
+          <a href={`${BASE_PATH}/tools/peyudochi_converter`}>
+            <Button variant="text">ペユドチ変換・分析ツール</Button>
+          </a>
+          <a href={`${BASE_PATH}/tools/peyudochi_totalization`}>
+            <Button variant="text">ペユドチ集計ツール</Button>
+          </a>
+        </Box>
       </Grid>
       </>)}
     </Grid>
