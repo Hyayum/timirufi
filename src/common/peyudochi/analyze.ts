@@ -1,4 +1,5 @@
 import { type Letter, type LetterOption, getVowelFromString, defaultOptions } from "./letters";
+import { toHiragana } from "./util";
 
 const getVowel = (letter: Letter) => {
   if (letter.elements.length == 0) return "";
@@ -8,7 +9,7 @@ const getVowel = (letter: Letter) => {
 };
 
 export const parseLetters = (input: string) => {
-  let leftString = input;
+  let leftString = toHiragana(input).replaceAll("ゎ", "ぁ");
   const parsed: Letter[] = [];
   const pushLetter = (opt?: LetterOption) => {
     if (!opt) return;
