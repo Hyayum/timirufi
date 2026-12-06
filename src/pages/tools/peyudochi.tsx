@@ -308,9 +308,9 @@ export default function Peyudochi() {
           <FormGroup sx={{ ml: 1 }}>
             <FormControlLabel
               control={
-                <Checkbox checked={easyMode} onClick={() => onChangeEasyMode(!easyMode)} />
+                <Checkbox checked={!easyMode} onClick={() => onChangeEasyMode(!easyMode)} />
               }
-              label="簡単ペユドチ（一般的な音のみ）"
+              label="高度なペユドチ"
             />
           </FormGroup>
         </Box>
