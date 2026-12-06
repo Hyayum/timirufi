@@ -78,44 +78,38 @@ export default function PeyudochiTotalization() {
             size="small"
             value={input}
             onChange={e => setInput(e.target.value)}
+            placeholder={`ショエレッチェン\nゆっとぅいあ\nぴだいにり\nトゥエズ\nシュイギュン\nメッドゥン\nきゃいでぃん\nキヌギノシュ`}
           />
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
-          {usedResults.length > 0 && (
-            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              <div style={{ fontSize: 16 }}>使用回数</div>
-              <KanaMatrix result={usedResults} />
-            </div>
-          )}
-          {lastUsedResults.length > 0 && (
-            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              <div style={{ fontSize: 16 }}>最終使用</div>
-              <KanaMatrix result={lastUsedResults} />
-            </div>
-          )}
-          {startResults.length > 0 && (
-            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              <div style={{ fontSize: 16 }}>先頭使用回数</div>
-              <KanaMatrix result={startResults} />
-            </div>
-          )}
-          {endResults.length > 0 && (
-            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              <div style={{ fontSize: 16 }}>末尾使用回数</div>
-              <KanaMatrix result={endResults} />
-            </div>
-          )}
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <div style={{ fontSize: 16 }}>使用回数</div>
+            <KanaMatrix result={usedResults} h={0} />
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <div style={{ fontSize: 16 }}>最終使用</div>
+            <KanaMatrix result={lastUsedResults} h={150} />
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <div style={{ fontSize: 16 }}>先頭使用回数</div>
+            <KanaMatrix result={startResults} h={30} />
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <div style={{ fontSize: 16 }}>末尾使用回数</div>
+            <KanaMatrix result={endResults} h={210} />
+          </div>
         </div>
       </div>
     </div>
   );
 }
 
-const KanaMatrix = ({ result }: { result: LetterCount[] }) => {
+const KanaMatrix = ({ result, h }: { result: LetterCount[], h: number }) => {
+  if (result.length == 0) return;
   const min = [...result].sort((a, b) => a.count - b.count)[0].count;
   const max = [...result].sort((a, b) => b.count - a.count)[0].count;
   const color = (count: number) => {
-    return hsvToRgb(0, 50 * (count - min) / (max - min), 100);
+    return hsvToRgb(h, 50 * (count - min) / ((max - min) || 1), 100);
   };
   return (
     <div style={{ display: "flex", flexDirection: "column" }}>

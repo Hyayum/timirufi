@@ -76,6 +76,7 @@ export default function PeyudochiConverter() {
             size="small"
             value={input}
             onChange={e => setInput(e.target.value)}
+            placeholder={`フュネッヂャン\nざいぱび\nパエンネ\nウヒャグ\nチュメユギュン\nぽっげあね\nないぷえ\nウェグネ`}
           />
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 8, minWidth: 240 }}>

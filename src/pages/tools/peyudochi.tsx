@@ -161,14 +161,15 @@ export default function Peyudochi() {
   };
 
   return (
-    <Grid container spacing={5} sx={{ p: 5, pb: 20, minWidth: 800 }}>
+    <Grid container spacing={5} sx={{ p: 5, pb: 20, minWidth: 920 }}>
       <Head>
         <title>ペユドチ生成機</title>
         <meta property="og:image" content="https://hyayum.github.io/timirufi/peyu.png" />
+        <meta property="og:description" content="平仮名/片仮名をランダムに出力してオリジナルの固有名詞を作るやつを、文字ごとに確率を設定したりできるようにしたもの" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@Timirufi" />
         <meta name="twitter:title" content="ペユドチ生成機" />
-        <meta name="twitter:description" content="だれでもペユドチができるツール (文字ごとに確率を設定してランダムに文字列を生成できるツール)" />
+        <meta name="twitter:description" content="だれでもペユドチができるツール (平仮名/片仮名をランダムに出力してオリジナルの固有名詞を作るやつを、文字ごとに確率を設定したりできるようにしたもの)" />
         <meta name="twitter:image" content="https://hyayum.github.io/timirufi/peyu.png" />
       </Head>
       <Grid size={12}>
@@ -359,6 +360,9 @@ export default function Peyudochi() {
       <Grid size={12}>
         <Typography variant="h6" sx={{ mb: 1 }}>
           ペユドチとは？
+        </Typography>
+        <Typography variant="subtitle1">
+          「平仮名/片仮名をランダムに出力してオリジナルの固有名詞を作るやつ」の強化版
         </Typography>
         <Typography variant="body2" sx={{ whiteSpace: "pre-wrap" }}>
           ランダムに文字列を生成してその中からいい感じの部分を拾ってオリジナルの単語を作るツールです。{"\n"}
