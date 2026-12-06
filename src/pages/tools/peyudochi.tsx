@@ -24,7 +24,9 @@ import { BASE_PATH } from "@/config/config";
 
 type SavedSettings = {
   changedWeights: Record<string, number>;
-  letters?: number;
+  letters?: number; // 過去のもの
+  lettersFrom?: number;
+  lettersTo?: number;
   outputs?: number;
   katakana?: boolean;
   easyMode?: boolean;
@@ -34,7 +36,8 @@ type SavedSettings = {
 export default function Peyudochi() {
   const [options, setOptions] = useState(defaultOptions);
   const [result, setResult] = useState<{ hiragana: string, katakana: string }[]>([]);
-  const [letters, setLetters] = useState(8);
+  const [lettersFrom, setLettersFrom] = useState(4);
+  const [lettersTo, setLettersTo] = useState(8);
   const [outputs, setOutputs] = useState(60);
   const [katakana, setKatakana] = useState(false);
   const [share, setShare] = useState("");
@@ -64,11 +67,15 @@ export default function Peyudochi() {
           }
           setOptions(currentOptions);
         }
-        if (typeof settings.letters === "number") {
-          setLetters(settings.letters);
+        if (typeof settings.lettersFrom === "number" && typeof settings.lettersTo === "number") {
+          setLettersFrom(Math.floor(Math.max(settings.lettersFrom, 0)));
+          setLettersTo(Math.floor(Math.max(settings.lettersTo, 0)));
+        } else if (typeof settings.letters === "number") {
+          setLettersFrom(Math.floor(Math.max(settings.letters, 0)));
+          setLettersTo(Math.floor(Math.max(settings.letters, 0)));
         }
         if (typeof settings.outputs === "number") {
-          setOutputs(settings.outputs);
+          setOutputs(Math.floor(Math.max(settings.outputs, 0)));
         }
         if (typeof settings.katakana === "boolean") {
           setKatakana(settings.katakana);
@@ -93,9 +100,13 @@ export default function Peyudochi() {
     localStorage.setItem("peyudochiSettings", JSON.stringify(savedSettings));
   }, [savedSettings]);
 
-  const onChangeLetters = (v: number) => {
-    setLetters(v);
-    setSavedSettings(prev => ({ ...prev, letters: v }));
+  const onChangeLettersFrom = (v: number) => {
+    setLettersFrom(v);
+    setSavedSettings(prev => ({ ...prev, lettersFrom: v }));
+  };
+  const onChangeLettersTo = (v: number) => {
+    setLettersTo(v);
+    setSavedSettings(prev => ({ ...prev, lettersTo: v }));
   };
   const onChangeOutputs = (v: number) => {
     setOutputs(v);
@@ -136,7 +147,9 @@ export default function Peyudochi() {
     }
     const results: { hiragana: string, katakana: string }[] = [];
     for (let i = 0; i < outputs; i++) {
-      const { hiragana, katakana } = peyudochiOne(options, letters, easyMode);
+      const lengthWeights = Array.from({ length: Math.abs(lettersTo - lettersFrom) + 1 }).map((_, j) => j + Math.min(lettersFrom, lettersTo));
+      const length = lengthWeights[Math.floor(Math.random() * lengthWeights.length)];
+      const { hiragana, katakana } = peyudochiOne(options, length, easyMode);
       results.push({ hiragana, katakana });
     }
     setResult(results);
@@ -235,25 +248,51 @@ export default function Peyudochi() {
         </Accordion>
       </Grid>
       <Grid size={12} sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
-        <Box sx={{display: "flex"}}>
+        <Box sx={{ display: "flex", gap: 3 }}>
           <Box sx={{ width: 150 }}>
-            <NumberField
-              label="1ブロックの文字数"
-              value={letters}
-              variant="outlined"
-              size="small"
-              onChange={(e) => onChangeLetters(Math.max(Number(e.target.value), 0))}
-              fullWidth
-            />
+            <Typography variant="subtitle2">
+              1ブロックの文字(音)数
+            </Typography>
+            <Box sx={{ display: "flex", gap: 0.5, alignItems: "center" }}>
+              <NumberField
+                value={lettersFrom}
+                variant="outlined"
+                size="small"
+                onChange={(e) => onChangeLettersFrom(Math.floor(Math.max(Number(e.target.value), 0)))}
+                sx={{ width: 64 }}
+              />
+              <Typography variant="subtitle1">
+                ～
+              </Typography>
+              <NumberField
+                value={lettersTo}
+                variant="outlined"
+                size="small"
+                onChange={(e) => onChangeLettersTo(Math.floor(Math.max(Number(e.target.value), 0)))}
+                sx={{ width: 64 }}
+              />
+            </Box>
           </Box>
-          <Box sx={{ width: 150 }}>
+          <Box sx={{ width: 100 }}>
+            <Typography variant="subtitle2">
+              出力数
+            </Typography>
             <NumberField
-              label="出力数"
               value={outputs}
               variant="outlined"
               size="small"
-              onChange={(e) => onChangeOutputs(Math.max(Number(e.target.value), 0))}
+              onChange={(e) => onChangeOutputs(Math.floor(Math.max(Number(e.target.value), 0)))}
               fullWidth
+            />
+          </Box>
+          <Box sx={{ width: 250 }}>
+            <Typography variant="subtitle2">
+              捕捉したい文字列（正規表現可）
+            </Typography>
+            <TextField
+              value={searchTarget}
+              onChange={(e) => onChangeSearchTarget(e.target.value)}
+              size="small"
             />
           </Box>
         </Box>
@@ -274,12 +313,6 @@ export default function Peyudochi() {
               label="簡単ペユドチ（一般的な音のみ）"
             />
           </FormGroup>
-          <TextField
-            label="捕捉したい文字列（正規表現可）"
-            value={searchTarget}
-            onChange={(e) => onChangeSearchTarget(e.target.value)}
-            size="small"
-          />
         </Box>
       </Grid>
       <Grid size={12} sx={{ display: "flex", justifyContent: "center", flexDirection: "column", alignItems: "center" }}>
@@ -366,7 +399,7 @@ export default function Peyudochi() {
         </Typography>
         <Typography variant="body2" sx={{ whiteSpace: "pre-wrap" }}>
           ランダムに文字列を生成してその中からいい感じの部分を拾ってオリジナルの単語を作るツールです。{"\n"}
-          それっぽい単語になりやすいように確率調整したり無理な発音になりにくいように調整してます。{"\n"}
+          それっぽい単語になりやすいように確率調整したり解釈不能な文字列になりにくいように調整してます。{"\n"}
           <span style={{ textDecoration: "underline" }}><OutBoundLink href="http://www.nicovideo.jp/watch/sm39674066">「フュネッヂャンってペユドチですよね」</OutBoundLink></span>という曲で思いっきりこの方法を使ったのと、毎回「ランダムに文字列生成して単語作るやつ」って言うのもめんどいので「ペユドチ」という言い方になりました。{"\n"}
           詳しいことは<span style={{ textDecoration: "underline" }}><OutBoundLink href="https://note.com/timireno/n/n07602604dacb">こちら(note)</OutBoundLink></span>
         </Typography>
