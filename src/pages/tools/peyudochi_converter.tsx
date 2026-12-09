@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Head from "next/head";
 import {
   Button,
   Checkbox,
@@ -54,6 +55,10 @@ export default function PeyudochiConverter() {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 80, padding: 32 }}>
+      <Head>
+        <title>ペユドチ変換・分析ツール</title>
+        <meta property="og:image" content="https://hyayum.github.io/timirufi/peyu.png" />
+      </Head>
       <div style={{ display: "flex", gap: 32, alignItems: "center" }}>
         <Button onClick={analyze} variant="contained" size="large" color="success">
           変換

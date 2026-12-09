@@ -1,4 +1,5 @@
 import { useSearchParams } from "next/navigation";
+import Head from "next/head";
 import { useRouter } from "next/router";
 import {
   Accordion,
@@ -40,6 +41,9 @@ export default function LyricsPage() {
 
   return (
     <Grid container spacing={5} sx={{ p: 5, pb: 10, minWidth: 800 }}>
+      <Head>
+        <title>歌詞 / てぃみるふぃ</title>
+      </Head>
       <Grid container spacing={2}>
         <Grid size={12}>
           <Typography variant="h4">歌詞</Typography>

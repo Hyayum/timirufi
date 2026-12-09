@@ -1,3 +1,4 @@
+import Head from "next/head";
 import {
   Accordion,
   AccordionDetails,
@@ -93,6 +94,9 @@ export default function Guideline() {
 
   return (
     <Box>
+      <Head>
+        <title>楽曲使用のガイドライン / てぃみるふぃ</title>
+      </Head>
       <Grid container spacing={2} sx={{ p: 5, pb: 10, minWidth: 800 }}>
         <Grid size={12}>
           <Typography variant="h4" sx={{ textAlign: "center" }}>

@@ -180,8 +180,9 @@ export default function App({ Component, pageProps }: AppProps) {
     <ThemeProvider theme={theme}>
       <MusicListProvider>
         <Head>
-          <title>てぃみ*れの / みるふぃ</title>
+          <title>てぃみるふぃ</title>
           <link rel="icon" href={BASE_PATH + "/favicon.ico"} />
+          <meta property="og:image" content="https://hyayum.github.io/timirufi/ogp.png" />
         </Head>
         <Layout>
           <Component {...pageProps} />

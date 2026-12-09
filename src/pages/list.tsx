@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import Head from "next/head";
 import { useSearchParams } from "next/navigation";
 import {
   Box,
@@ -256,6 +257,9 @@ export default function List() {
 
   return (
     <Grid container spacing={5} sx={{ p: 5, pb: 10, minWidth: 800 }}>
+      <Head>
+        <title>楽曲リスト / てぃみるふぃ</title>
+      </Head>
       <Grid size={12}>
         <Typography variant="h4" sx={{ textAlign: "center" }}>
           楽曲リスト

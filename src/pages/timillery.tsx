@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import Head from "next/head";
 import { useSearchParams } from "next/navigation";
 import {
   Box,
@@ -67,6 +68,9 @@ export default function Timillery() {
 
   return (
     <Grid container spacing={5} sx={{ p: 5, pb: 10, minWidth: 580 }}>
+      <Head>
+        <title>てぃみらりー（BGM置き場）</title>
+      </Head>
       <Grid size={12}>
         <Typography variant="h4" sx={{ textAlign: "center" }}>
           てぃみらりー

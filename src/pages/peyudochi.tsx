@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Head from "next/head";
 import { Button } from "@mui/material";
 import { Replay } from "@mui/icons-material";
 import { peyudochiOne } from "@/common/peyudochi/util";
@@ -9,7 +10,6 @@ export default function Peyudochi() {
   const [result, setResult] = useState<{ hiragana: string, katakana: string }>({ hiragana: "", katakana: "" });
   
   useEffect(() => {
-    document.title = "ペユドチ";
     genOne();
   }, []);
 
@@ -21,6 +21,10 @@ export default function Peyudochi() {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", marginTop: 80, padding: 16, gap: 16, backgroundColor: "#fff", minWidth: 300, maxWidth: 800 }}>
+      <Head>
+        <title>ランダムな単語が出てくるページ</title>
+        <meta property="og:image" content="https://hyayum.github.io/timirufi/peyu.png" />
+      </Head>
       <div style={{ fontSize: 32, textAlign: "center", color: "#223", fontWeight: "bold", marginTop: 8 }}>{result.katakana}</div>
       <div style={{ fontSize: 14, textAlign: "center", color: "#889" }}>{result.hiragana}</div>
       <div style={{ display: "flex", justifyContent: "center", gap: 32 }}>
