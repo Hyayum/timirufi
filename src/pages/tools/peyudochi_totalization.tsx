@@ -7,6 +7,7 @@ import {
 import { defaultOptions, type Letter, sortedConsonants, sortedVowels } from "@/common/peyudochi/letters";
 import { parseLetters } from "@/common/peyudochi/analyze";
 import { hsvToRgb } from "@/common/chord/model";
+import { BASE_PATH } from "@/config/config";
 
 type LetterCount = Letter & {
   count: number;
@@ -66,7 +67,7 @@ export default function PeyudochiTotalization() {
     <div style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 80, padding: 32 }}>
       <Head>
         <title>ペユドチ集計ツール</title>
-        <meta property="og:image" content="https://hyayum.github.io/timirufi/peyu.png" />
+        <meta property="og:image" content={BASE_PATH + "/peyu.png"} />
       </Head>
       <div style={{ display: "flex", gap: 32, alignItems: "center" }}>
         <Button onClick={totalize} variant="contained" size="large" color="success">

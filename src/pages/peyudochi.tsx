@@ -23,7 +23,7 @@ export default function Peyudochi() {
     <div style={{ display: "flex", flexDirection: "column", marginTop: 80, padding: 16, gap: 16, backgroundColor: "#fff", minWidth: 300, maxWidth: 800 }}>
       <Head>
         <title>ランダムな単語が出てくるページ</title>
-        <meta property="og:image" content="https://hyayum.github.io/timirufi/peyu.png" />
+        <meta property="og:image" content={BASE_PATH + "/peyu.png"} />
       </Head>
       <div style={{ fontSize: 32, textAlign: "center", color: "#223", fontWeight: "bold", marginTop: 8 }}>{result.katakana}</div>
       <div style={{ fontSize: 14, textAlign: "center", color: "#889" }}>{result.hiragana}</div>

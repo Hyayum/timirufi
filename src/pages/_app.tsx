@@ -182,7 +182,7 @@ export default function App({ Component, pageProps }: AppProps) {
         <Head>
           <title>てぃみるふぃ</title>
           <link rel="icon" href={BASE_PATH + "/favicon.ico"} />
-          <meta property="og:image" content="https://hyayum.github.io/timirufi/ogp.png" />
+          <meta property="og:image" content={BASE_PATH + "/ogp.png"} />
         </Head>
         <Layout>
           <Component {...pageProps} />
